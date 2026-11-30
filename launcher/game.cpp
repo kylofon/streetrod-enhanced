@@ -86,6 +86,7 @@ bool LaunchGame(const GameOptions& o, wxString& error) {
                                "--scale", wxString::Format("%d", o.scale)};
     if (o.fullscreen) args.push_back("--fullscreen");
     if (o.uncapped) args.insert(args.end(), {"--fps", "0", "--vsync", "off"});
+    if (!o.keys.empty()) args.insert(args.end(), {"--keys", o.keys});
     if (o.classic) {
         args.push_back("--classic");
     } else {

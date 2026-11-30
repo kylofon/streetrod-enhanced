@@ -45,6 +45,7 @@ struct GameOptions {
     int aa = 2;             // --aa: anti-aliasing, aa x aa samples per pixel
     bool town = true;       // --town on|off: the drives through town enhanced too
     Sounds sounds;
+    wxString keys;          // --keys: the keys not on their defaults (keys::Argument)
 };
 
 // Starts the game. On failure returns false and says why in `error`.

@@ -9,9 +9,11 @@ not included; the game is free from the copyright owner: https://www.streetrodon
 * High resolution (up to 2560 × 1600) with anti-aliasing.
 * Target frame rate control (`--fps`) and vertical synchronisation (`--vsync`).
 * Separate music and sound effects volumes.
+* Key bindings: the race keys can be changed in the launcher.
 * The game is otherwise the original: garage, opponents, physics, police and screens.
 * The Street Rod SE data disk's 25 cars.
-* A launcher for cars, switches, picture and sound options.
+* A launcher: the game files in its window; cars and switches, graphics, sounds and key bindings on
+  its Game settings pages.
 
 ## How to play (Windows)
 
@@ -72,6 +74,7 @@ cmake --build build
 | `--music-volume P` | Music volume, % (default 100) |
 | `--sfx-volume P` | Sound effects volume, % (default 100) |
 | `--classic` | Original picture only |
+| `--keys LIST` | Race key bindings, `name=code,...` for the keys not on their defaults (see below) |
 | `--check` | Check that `SR.EXE` loads, then exit |
 | `demo`, `auto`, `nomouse` | The original's switches: self-playing demo, races drive themselves, no mouse |
 
@@ -80,6 +83,11 @@ cmake --build build
 * Mouse, or arrows / keypad to move the pointer; Space, Ins or keypad 0 to click.
 * Races: Up gas, Down brake, Left / Right steer, Space / Ins shift, A / Z gear up / down.
 * Esc skips the drive through town and ends the demo. M music, Ctrl sound on / off.
+* Key bindings: the launcher's **Game settings › Key bindings** changes the race keys (gas, brake, steer left /
+  right, shift, gear up / down, sound). They apply in races; the keypad, Ins and the mouse keep working, and the
+  menus keep the game's own keys. The launcher passes them with `--keys`: the actions `gas`, `brake`,
+  `steer_left`, `steer_right`, `shift`, `gear_up`, `gear_down`, `sound`, each `=` the key's XT scan code (plus
+  `0x100` for the grey keys sent with an E0 prefix, such as the arrows; `0` = no key).
 
 ## Layout
 

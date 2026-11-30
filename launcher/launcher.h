@@ -1,16 +1,20 @@
-// launcher.h -- the launcher window: choose the game folder and the cars (the original ones or the
-// Street Rod SE data disk's), the game's own switches and the display options, then Play. Game settings >
-// Sounds shows its page in the window.
+// launcher.h -- the launcher window: choose the game folder and the program, then Play. The Game settings
+// menu shows a page in the window for each group of settings: the cars (the original ones or the Street Rod
+// SE data disk's) and the game's own switches, the graphics, the volumes and the keys.
 #pragma once
 
 #include <wx/frame.h>
 
+#include <vector>
+
 #include "game.h"
+#include "keys.h"
 
 class wxButton;
 class wxCheckBox;
 class wxChoice;
 class wxSimplebook;
+class wxSizer;
 class wxSlider;
 class wxSpinCtrl;
 class wxStaticBitmap;
@@ -25,7 +29,10 @@ public:
 
 private:
     wxWindow* CreateMainPage(wxWindow* parent);
+    wxWindow* CreateStartPage(wxWindow* parent);
+    wxWindow* CreateGraphicsPage(wxWindow* parent);
     wxWindow* CreateSoundsPage(wxWindow* parent);
+    wxWindow* CreateKeysPage(wxWindow* parent);
     void CreateMenus();
 #ifdef __WXMSW__
     WXLRESULT MSWWindowProc(WXUINT msg, WXWPARAM wParam, WXLPARAM lParam) override;
@@ -43,19 +50,31 @@ private:
     // The folder the game runs in: the chosen folder, or its datadisk folder for the SE cars.
     wxString PlayFolder() const;
 
+    // The window fits the page shown: FitWidth is its width, the main page's or the wide one.
+    int FitWidth(wxWindow* page, bool wide) const;
     void FitPage();
-    // A settings page in place of the main one, and back.
+    // A Game settings page in place of the main one, and back; Apply saves the page, Cancel drops its edits.
+    wxSizer* PageButtons(wxWindow* page, const wxString& what, wxButton* defaults = nullptr);
     void OpenPage(int page);
     void ClosePage();
+    void ApplyPage();
+    void CancelPage();
+    // A page's controls from / to the saved settings.
+    void ShowSaved(int page);
+    void SavePage(int page);
     // Sounds: the controls from / to a Sounds.
     void ShowSounds(const Sounds& s);
     Sounds EditedSounds() const;
+    // Key bindings: a new key for action i, the buttons from edited_.
+    void ChangeKey(int action);
+    void ShowEditedKeys();
 
     wxSimplebook* book_ = nullptr;
     wxTextCtrl* folder_ = nullptr;
     wxTextCtrl* program_ = nullptr;
     wxStaticBitmap* statusIcon_ = nullptr;
     wxStaticText* statusNote_ = nullptr;
+    int noteWidth_ = 0;  // the status note wraps at this width
     wxChoice* cars_ = nullptr;     // the original cars / the data disk's
     wxStaticText* carsNote_ = nullptr;
     wxCheckBox* demo_ = nullptr;
@@ -75,6 +94,10 @@ private:
     wxSlider* effectsSlider_ = nullptr;
     wxSpinCtrl* effectsField_ = nullptr;
     Sounds sounds_;  // saved
+    // The Key bindings page: one button per action.
+    std::vector<wxButton*> keyButtons_;
+    keys::Bindings bindings_;  // saved
+    keys::Bindings edited_;    // on the Key bindings page
 
     GameFolder game_;
     bool topmost_ = false;

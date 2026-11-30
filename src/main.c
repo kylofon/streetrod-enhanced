@@ -10,6 +10,8 @@
  *   --fps N|auto  frame rate cap, 0..1000 (default auto: the display's refresh rate; 0 = uncapped); with
  *                 VSync only a cap below the refresh rate counts
  *   --vsync on|off  wait for the display's vertical sync (default on)
+ *   --keys LIST       key bindings, "name=code,..." for the actions not on their default keys (the
+ *                     launcher's Game settings > Key bindings; keymap.c); they apply in races
  * enhanced view (ENHANCED.md):
  *   --classic         the original's picture only
  *   --res-scale N     output = 320x200 times N, 1..8 (default 4; 1 with --classic)
@@ -28,6 +30,7 @@
 
 #include "game/game.h"
 #include "host.h"
+#include "keymap.h"
 #include "mem.h"
 #include "modules.h"
 #include "platform/ega.h"
@@ -39,7 +42,7 @@
 static int usage(const char *prog)
 {
     fprintf(stderr, "usage: %s [--game-dir DIR] [--scale N] [--fullscreen] [--check] "
-                    "[--music-volume N] [--sfx-volume N] [--fps N|auto] [--vsync on|off] "
+                    "[--music-volume N] [--sfx-volume N] [--fps N|auto] [--vsync on|off] [--keys NAME=CODE,...] "
                     "[1] [nomouse] [demo] [auto] [nouemem]\n", prog);
     return 2;
 }
@@ -69,7 +72,7 @@ int main(int argc, char **argv)
 {
     const char *dir = "Game";
     int scale = 3;
-    bool check = false, fullscreen = false;
+    bool check = false, fullscreen = false, keys = false;
     bool classic = false, town = true;
     int music_volume = 100, sfx_volume = 100;
     int res_scale = -1, aa = ENH_DEFAULT_AA, motion_delay = ENH_DEFAULT_MOTION_DELAY;
@@ -83,6 +86,11 @@ int main(int argc, char **argv)
         else if (!strcmp(a, "--scale") && v) { scale = atoi(v); i++; }
         else if (!strcmp(a, "--fullscreen")) fullscreen = true;
         else if (!strcmp(a, "--check")) check = true;
+        else if (!strcmp(a, "--keys") && v) {                                             /* PORT */
+            if (!keymap_parse(v)) { fprintf(stderr, "bad --keys list: %s\n", v); return usage(argv[0]); }
+            keys = true;
+            i++;
+        }
         else if (!strcmp(a, "--music-volume") && v) { music_volume = atoi(v); i++; }
         else if (!strcmp(a, "--sfx-volume") && v) { sfx_volume = atoi(v); i++; }
         else if (!strcmp(a, "--classic")) classic = true;
@@ -114,6 +122,7 @@ int main(int argc, char **argv)
     }
     if (check) {
         printf("%s ok: image %u bytes at %04X:0000, DGROUP %04X\n", exe_name, mem_image_size, LOAD_SEG, DGROUP);
+        if (keys) printf("--keys ok\n");
         return 0;
     }
 

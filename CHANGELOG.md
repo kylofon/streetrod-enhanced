@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- Key bindings: the race keys (gas, brake, steering, shift, A / Z gear up / down, sound on / off) can be changed
+  (`--keys`); without it the keys are the original's.
+- Launcher: Game settings > Key bindings, with a key button per action, in place of the keys reminder.
+- Launcher: the window shows only the game files; Start, Graphics, Sounds and Key bindings are pages
+  of the Game settings menu, each with Apply and Cancel.
+- Frame rate: `--fps N|auto` caps it and `--vsync on|off` switches VSync; Game settings > Graphics has a Frame rate
+  choice. Thanks to bsvdoom.
+- Enhanced view: drawn on several processor threads, and the left side mirror at the output resolution. Thanks to
+  bsvdoom.
+
 ## 0.2.0
 
 - Separate music and sound effects volumes (`--music-volume`, `--sfx-volume`).
